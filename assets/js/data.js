@@ -100,7 +100,7 @@ export const projects = [
     description: "A competitive throw-and-rebuild loop with team state, hit validation, round flow, and responsive feedback tuned around accuracy and coordination.",
     tags: ["Luau", "Round state", "Team gameplay"],
     video: "videos/rockstacking.mp4",
-    poster: "assets/posters/rockstacking.webp",
+    poster: "assets/thumbs/rockstacking.webp",
   },
   {
     title: "Map Voting",
@@ -109,7 +109,7 @@ export const projects = [
     description: "A complete voting flow that connects presentation, server-owned vote state, map selection, and clean handoff into the game loop.",
     tags: ["UI state", "Remote events", "Game loop"],
     video: "videos/map-voting-system.mp4",
-    poster: "assets/posters/map-voting-system.webp",
+    poster: "assets/thumbs/map-voting-system.webp",
   },
   {
     title: "Global Donation Board",
@@ -118,7 +118,7 @@ export const projects = [
     description: "Cross-server donation data with shared ranking, consistency safeguards, and a presentation layer that remains responsive while values update.",
     tags: ["DataStore", "Cross-server", "Economy"],
     video: "videos/global-donation-board.mp4",
-    poster: "assets/posters/global-donation-board.webp",
+    poster: "assets/thumbs/global-donation-board.webp",
   },
   {
     title: "Enemy Nextbot",
@@ -127,7 +127,7 @@ export const projects = [
     description: "Configurable pursuit behaviour using PathfindingService, obstacle-aware route refreshes, and separation between navigation, targeting, and damage logic.",
     tags: ["Pathfinding", "NPC AI", "Configuration"],
     video: "videos/pathfinding.mp4",
-    poster: "assets/posters/pathfinding.webp",
+    poster: "assets/thumbs/pathfinding.webp",
   },
   {
     title: "Interactive Main Menu",
@@ -136,7 +136,7 @@ export const projects = [
     description: "A modular menu with controlled camera states, animated transitions, and a layout designed to adapt across different game themes and screen sizes.",
     tags: ["UI/UX", "Camera", "Transitions"],
     video: "videos/interactive-main-menu.mp4",
-    poster: "assets/posters/interactive-main-menu.webp",
+    poster: "assets/thumbs/interactive-main-menu.webp",
   },
   {
     title: "Tycoon Framework",
@@ -145,12 +145,24 @@ export const projects = [
     description: "A data-backed purchase framework with unlock dependencies, visual affordances, persistence, and a structure that scales beyond a single map.",
     tags: ["Framework", "Persistence", "Purchases"],
     video: "videos/tycoon-creation.mp4",
-    poster: "assets/posters/tycoon-creation.webp",
+    poster: "assets/thumbs/tycoon-creation.webp",
   },
 ];
 
 /** @type {RobloxGame[]} */
 export const games = [
+  {
+    name: "Tumbang Preso",
+    id: "99070037871335",
+    idType: "place",
+    universeId: "10769134171",
+    creator: "Disenyo",
+    role: "Developer",
+    url: "https://www.roblox.com/games/99070037871335/Tumbang-Preso",
+    description: "The Filipino street game of slippers and a tin can, in beta on Roblox.",
+    cachedImage: "assets/work/tumbang-preso.webp",
+    fallback: "assets/fallbacks/burgeran.svg",
+  },
   {
     name: "Burgeran!",
     id: "78409188692335",
@@ -261,6 +273,7 @@ export const robloxGroups = [
 
 /** @type {DiscordServer[]} */
 export const discordServers = [
+  { name: "Disenyo", role: "Developer", description: "The studio behind Tumbang Preso.", inviteCode: "U2WGwysbN", url: "https://discord.gg/U2WGwysbN", fallback: "assets/fallbacks/discord-summit.svg", cachedImage: "assets/cached-media/discord-disenyo.webp", cacheName: "discord-disenyo.webp" },
   { name: "Summit Developers", role: "Pioneer", description: "A Discord community of Roblox developers for collaboration, feedback, and technical discussion.", inviteCode: "UXsEATcmaa", url: "https://discord.gg/UXsEATcmaa", guildId: "1442736803843932223", iconHash: "51d3509cc16f090db3234db14dd33cf8", fallback: "assets/fallbacks/discord-summit.svg", cachedImage: "assets/cached-media/discord-summit.webp", cacheName: "discord-summit.webp" },
 ];
 
@@ -368,6 +381,43 @@ export const caseStudies = [
     note: "These portals are community-run and are not official government websites.",
   },
   {
+    name: "Burgeran!",
+    kind: "Roblox game",
+    client: "Cly Games",
+    role: "Lead developer and programmer",
+    year: "2026",
+    stack: ["Luau", "ProfileStore", "Roblox DataStores"],
+    summary: "A Filipino burger-stall restaurant game: run a street-side stand, take orders from NPC customers and serve them fast enough to climb the leaderboards.",
+    points: [
+      "A six-slot stove with independent timers, and orders validated on the server from preparation to tray.",
+      "Session-locked player profiles, global leaderboards for cash, donations and orders served.",
+      "Configurable live events such as Cash Rush and Lucky Hour, run from admin tools.",
+    ],
+    image: "assets/cached-media/burgeran.webp",
+    imageAlt: "Burgeran! key art: a Filipino burger stall on Roblox",
+    video: "videos/burgeran-demo.mp4",
+    links: [{ label: "Play on Roblox", url: "https://www.roblox.com/games/78409188692335/Burgeran" }],
+  },
+  {
+    name: "Tumbang Preso",
+    kind: "Roblox game, beta",
+    client: "Disenyo",
+    role: "Developer",
+    year: "2026",
+    stack: ["Luau", "Roblox Studio"],
+    summary: "The classic Filipino street game on Roblox: throw your slipper, knock down the can, and race back behind the line before the taya tags you.",
+    points: [
+      "One player guards the can as the taya; anyone tagged on the field while the can stands becomes the next taya.",
+      "Live in beta since October 2026, with more than 10,000 visits.",
+    ],
+    image: "assets/work/tumbang-preso.webp",
+    imageAlt: "Tumbang Preso key art: Roblox characters throwing slippers at a tin can on a street",
+    links: [
+      { label: "Play on Roblox", url: "https://www.roblox.com/games/99070037871335/Tumbang-Preso" },
+      { label: "Disenyo on Discord", url: "https://discord.gg/U2WGwysbN" },
+    ],
+  },
+  {
     name: "Nature UI",
     kind: "Roblox UI framework",
     client: "Open source",
@@ -392,5 +442,6 @@ export const projectIndex = [
   { year: "2026", name: "DPLocker", kind: "Desktop software", role: "Sole developer", url: "https://github.com/nathmadgam/DPLocker" },
   { year: "2026", name: "Nature UI", kind: "Roblox UI framework", role: "Author", url: "https://github.com/nathmadgam/nature-ui" },
   { year: "2026", name: "Burgeran!", kind: "Roblox game, Cly Games", role: "Lead developer", url: "https://www.roblox.com/games/78409188692335/Burgeran" },
+  { year: "2026", name: "Tumbang Preso", kind: "Roblox game, Disenyo", role: "Developer", url: "https://www.roblox.com/games/99070037871335/Tumbang-Preso" },
   { year: "2024", name: "Roblox system demos", kind: "Game systems", role: "Programmer", url: "#work" },
 ];
