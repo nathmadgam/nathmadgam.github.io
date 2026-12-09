@@ -1,7 +1,7 @@
 # Nathaniel Madrid, software developer
 
 The source for <https://nathmadgam.github.io/>, the portfolio of Nathaniel Madrid:
-software developer with nine years of programming, founder of DATAL Projects and
+software developer with nine years of programming, Chief Technology Officer of DATAL Projects and
 lead developer of Burgeran! for Cly Games. The work runs from Roblox game systems in
 Luau to company websites, real-time web apps on Cloudflare and desktop security tools.
 

@@ -14,7 +14,7 @@
 export const ventures = [
   {
     name: "DATAL Projects",
-    role: "Founder & business owner",
+    role: "Chief Technology Officer",
     description: "A software and digital development company based in the Philippines. DATAL Projects designs and builds websites, custom software, APIs, backend systems, and games for businesses and teams, with scope agreed in writing, milestone delivery, and documented handover.",
     tags: ["Web development", "Custom software", "Backend & APIs", "Game development"],
     url: "https://datalprojects.com/",

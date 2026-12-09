@@ -18,7 +18,7 @@ import {
   reviews,
   caseStudies,
   projectIndex,
-} from "./data.js?v=2026-12-10a";
+} from "./data.js?v=2026-12-10b";
 
 const CONTACT_EMAIL = "nathanielmadridgaminde@proton.me";
 const CONTACT_URL = "https://datalprojects.com/contact";
