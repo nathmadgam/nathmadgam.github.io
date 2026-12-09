@@ -25,7 +25,7 @@ export const ventures = [
   },
   {
     name: "Cynex Services",
-    role: "Founder · Discord server",
+    role: "Founder, Discord server",
     description: "My Discord server for Roblox development: project inquiries, development updates, and direct technical discussion.",
     tags: ["Discord", "Roblox", "Community"],
     url: "https://discord.gg/Pnjjkc6FHY",
@@ -274,4 +274,123 @@ export const reviews = [
   { name: "eventpunks", location: "Austria", repeatClient: true, rating: 5, age: "2 years ago", price: "Up to $50", duration: "2 days", platform: "Fiverr", platformUrl: "https://www.fiverr.com/nathmad54", quote: "Everything fine and everything done as discussed and given to him as the order. I really appreciate his willingness to do quality work." },
   { name: "togodumnus", location: "United Kingdom", repeatClient: true, rating: 5, age: "2 years ago", price: "Up to $50", duration: "1 day", platform: "Fiverr", platformUrl: "https://www.fiverr.com/nathmad54", quote: "I am very pleased Nathaniel was able to solve a problem for me that I had for a while. I am very pleased with the service provided." },
   { name: "loaf_bread", location: "Philippines", repeatClient: false, rating: 5, age: "2 years ago", price: "Up to $50", duration: "6 days", platform: "Fiverr", platformUrl: "https://www.fiverr.com/nathmad54", quote: "Thank you so much, sir! It has been a pleasure working with you. He was able to fulfill all of my requests and even provided valuable ideas. Any minor issues were promptly resolved. I highly recommend his services." },
+];
+
+/** @typedef {{name:string, kind:string, client:string, role:string, year:string, stack:string[], summary:string, points:string[], image?:string, imageAlt?:string, links:{label:string, url:string}[], note?:string}} CaseStudy */
+
+/** @type {CaseStudy[]} */
+export const caseStudies = [
+  {
+    name: "Eco-Green Construction",
+    kind: "Company website",
+    client: "Eco-Green Construction & Renewable Energy, Philippines",
+    role: "Design, development and launch, through DATAL Projects",
+    year: "2026",
+    stack: ["HTML", "CSS", "JavaScript", "Cloudflare Workers", "SMTP"],
+    summary: "The public website of a turnkey builder of solar-powered, passively cooled homes, led by a German master builder with more than 120 finished projects.",
+    points: [
+      "A quote form on the opening screen that emails the team and sends the client a branded confirmation.",
+      "Custom domain on Cloudflare, with the company mailboxes kept on the existing host through MX, SPF and DKIM records.",
+      "Security headers, sitemap, a custom 404 page and compressed photography for fast loads on mobile data.",
+    ],
+    image: "assets/work/eco-green.webp",
+    imageAlt: "The Eco-Green homepage: a dark photo of a solar building with the headline and a free estimate form",
+    links: [{ label: "Visit eco-green.asia", url: "https://eco-green.asia/" }],
+  },
+  {
+    name: "Faber & Fortis Construction Co.",
+    kind: "Homepage redesign",
+    client: "Faber & Fortis Construction Co., Spokane, WA and North Idaho",
+    role: "Design and development, through DATAL Projects",
+    year: "2026",
+    stack: ["HTML", "CSS", "JavaScript", "Cloudflare Workers", "Schema.org"],
+    summary: "A new homepage for a deck, outdoor living and remodeling contractor that turns job photos into the main sales tool.",
+    points: [
+      "Full-screen slideshow of finished jobs, a project gallery with a photo viewer, and a service-area map.",
+      "Frequently asked questions with topic filters, and a fixed call, email and estimate bar on phones.",
+      "GeneralContractor structured data and link previews so the business reads well in search and when shared.",
+    ],
+    image: "assets/work/faber-fortis.webp",
+    imageAlt: "The Faber & Fortis homepage: a covered cedar pergola at dusk with the headline Builder for Spokane and North Idaho",
+    links: [{ label: "View the live preview", url: "https://faber-fortis-v4.datalprojects.workers.dev/" }],
+  },
+  {
+    name: "FESCA Remote Reception",
+    kind: "Real-time hotel system",
+    client: "FESCA",
+    role: "Architecture and full-stack development, through DATAL Projects",
+    year: "2026",
+    stack: ["Cloudflare Workers", "Durable Objects", "WebRTC", "WebSockets", "Installable web apps"],
+    summary: "A tablet at an unstaffed front desk with two buttons, Japanese and international assistance. One press rings every free staff member for that language, and the first to answer takes a live video call.",
+    points: [
+      "Calls run browser to browser over encrypted WebRTC, with no phone lines, voice provider or app store.",
+      "Unanswered calls forward to backup staff after 30 seconds, and every call is logged with its outcome.",
+      "Version 2 adds several hotels, self check-in with a video ID check, door PINs for smart locks, express checkout, housekeeping and luggage lockers.",
+    ],
+    links: [],
+    note: "Private client system. A walkthrough is available on request.",
+  },
+  {
+    name: "DPLocker",
+    kind: "Desktop security software",
+    client: "DATAL Projects product, open source",
+    role: "Sole developer",
+    year: "2026",
+    stack: ["Go", "AES-256-GCM", "scrypt", "TOTP", "NSIS installer"],
+    summary: "Turns a USB stick into a private file locker. Documents stay encrypted on the drive and open only with a password and a six-digit authenticator code.",
+    points: [
+      "File contents and names are encrypted, so an imaged drive shows only random data.",
+      "Strips author, company and edit history from Office and PDF files before they leave the drive.",
+      "Refuses to run from an internal disk, verifies updates against release checksums and wipes its cache on exit.",
+    ],
+    image: "assets/work/dplocker.webp",
+    imageAlt: "The DPLocker window: a dark file browser listing encrypted documents on a USB drive",
+    links: [{ label: "Source and downloads on GitHub", url: "https://github.com/nathmadgam/DPLocker" }],
+  },
+  {
+    name: "BetterGov LGU portals",
+    kind: "Civic technology, volunteer",
+    client: "BetterGov.ph community",
+    role: "Maintainer of nine municipal and city portals",
+    year: "2026",
+    stack: ["TypeScript", "Vite", "Markdown content", "GitHub Pages"],
+    summary: "Community-run transparency portals that put officials, offices, services and public information for a town in one place, listed in the BetterLGU directory.",
+    points: [
+      "Content lives in Markdown and YAML so residents can correct a page without touching code.",
+      "Every fact about officials, offices and fees is tied to a public source, and corrections come in through GitHub issues.",
+    ],
+    image: "assets/work/bettergov.webp",
+    imageAlt: "The Better Paombong portal: a blue header with the town name and a list of services",
+    links: [
+      { label: "BetterLGU directory", url: "https://lgu.bettergov.ph/" },
+      { label: "Better Paombong", url: "https://nathmadgam.github.io/betterpaombong/" },
+    ],
+    note: "These portals are community-run and are not official government websites.",
+  },
+  {
+    name: "Nature UI",
+    kind: "Roblox UI framework",
+    client: "Open source",
+    role: "Author",
+    year: "2026",
+    stack: ["Luau", "Roblox Studio"],
+    summary: "A UI framework for Roblox tools and game menus with automatic layouts, modular components, live theming and animation behind a short, readable API.",
+    points: [
+      "Components lay themselves out, so a full settings window takes a few lines instead of hand-placed frames.",
+      "Themes switch at runtime without rebuilding the interface.",
+    ],
+    links: [{ label: "Source on GitHub", url: "https://github.com/nathmadgam/nature-ui" }],
+  },
+];
+
+/** @type {{year:string, name:string, kind:string, role:string, url?:string}[]} */
+export const projectIndex = [
+  { year: "2026", name: "Eco-Green Construction", kind: "Company website", role: "Design and development", url: "https://eco-green.asia/" },
+  { year: "2026", name: "FESCA Remote Reception", kind: "Real-time hotel system", role: "Full-stack development" },
+  { year: "2026", name: "Faber & Fortis Construction Co.", kind: "Homepage redesign", role: "Design and development", url: "https://faber-fortis-v4.datalprojects.workers.dev/" },
+  { year: "2026", name: "BetterGov LGU portals", kind: "Civic technology", role: "Maintainer", url: "https://lgu.bettergov.ph/" },
+  { year: "2026", name: "DPLocker", kind: "Desktop software", role: "Sole developer", url: "https://github.com/nathmadgam/DPLocker" },
+  { year: "2026", name: "Nature UI", kind: "Roblox UI framework", role: "Author", url: "https://github.com/nathmadgam/nature-ui" },
+  { year: "2026", name: "Burgeran!", kind: "Roblox game, Cly Games", role: "Lead developer", url: "https://www.roblox.com/games/78409188692335/Burgeran" },
+  { year: "2024", name: "Roblox system demos", kind: "Game systems", role: "Programmer", url: "#work" },
 ];

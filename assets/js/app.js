@@ -16,7 +16,9 @@ import {
   robloxGroups,
   discordServers,
   reviews,
-} from "./data.js?v=2026-11-23a";
+  caseStudies,
+  projectIndex,
+} from "./data.js?v=2026-12-10a";
 
 const CONTACT_EMAIL = "nathanielmadridgaminde@proton.me";
 const CONTACT_URL = "https://datalprojects.com/contact";
@@ -76,7 +78,7 @@ function renderFeatured() {
           <button class="demo-overlay" type="button" data-demo-start>
             <span class="demo-overlay-label">
               <span class="demo-overlay-icon">${icon("play")}</span>
-              <span><strong>Watch the systems demo</strong><small>${escapeHtml(demo.duration)} &middot; ${demo.chapters.length - 1} chapters</small></span>
+              <span><strong>Watch the systems demo</strong><small>${escapeHtml(demo.duration)}, ${demo.chapters.length - 1} chapters</small></span>
             </span>
           </button>
         </div>
@@ -128,6 +130,52 @@ function renderFeatured() {
   attachImageFallbacks(root);
 }
 
+function renderCaseStudies() {
+  const list = qs("[data-case-list]");
+  if (!list) return;
+  const linkAttrs = url => (/^https?:/.test(url) ? ' target="_blank" rel="noopener noreferrer"' : "");
+  list.innerHTML = caseStudies.map(study => `
+    <article class="case${study.image ? "" : " case-plain"}" data-motion="rise">
+      ${study.image ? `
+      <figure class="case-media">
+        <img src="${escapeHtml(study.image)}" alt="${escapeHtml(study.imageAlt || "")}"
+             width="1200" height="750" loading="lazy" decoding="async">
+      </figure>` : ""}
+      <div class="case-body">
+        <p class="case-kind">${escapeHtml(study.kind)}, ${escapeHtml(study.year)}</p>
+        <h3 class="case-title">${escapeHtml(study.name)}</h3>
+        <p class="case-summary">${escapeHtml(study.summary)}</p>
+        <ul class="case-points">${study.points.map(point => `<li>${escapeHtml(point)}</li>`).join("")}</ul>
+        <dl class="case-specs">
+          <div><dt>Client</dt><dd>${escapeHtml(study.client)}</dd></div>
+          <div><dt>Role</dt><dd>${escapeHtml(study.role)}</dd></div>
+          <div><dt>Built with</dt><dd>${study.stack.map(escapeHtml).join(", ")}</dd></div>
+        </dl>
+        ${study.note ? `<p class="case-note">${escapeHtml(study.note)}</p>` : ""}
+        ${study.links.length ? `<p class="case-links">${study.links.map(link =>
+          `<a class="text-link" href="${escapeHtml(link.url)}"${linkAttrs(link.url)}>${escapeHtml(link.label)}</a>`).join("")}</p>` : ""}
+      </div>
+    </article>`).join("");
+}
+
+function renderProjectIndex() {
+  const body = qs("[data-project-index]");
+  if (!body) return;
+  body.innerHTML = projectIndex.map(row => {
+    const external = row.url && /^https?:/.test(row.url);
+    const name = row.url
+      ? `<a class="text-link" href="${escapeHtml(row.url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(row.name)}</a>`
+      : escapeHtml(row.name);
+    return `
+    <tr>
+      <td class="index-year">${escapeHtml(row.year)}</td>
+      <th scope="row">${name}</th>
+      <td>${escapeHtml(row.kind)}</td>
+      <td>${escapeHtml(row.role)}</td>
+    </tr>`;
+  }).join("");
+}
+
 function renderVentures() {
   const list = qs("[data-venture-list]");
   if (!list) return;
@@ -148,7 +196,7 @@ function renderVentures() {
       </div>
       <div>
         <p class="venture-copy">${escapeHtml(venture.description)}</p>
-        <p class="venture-tags"><span class="visually-hidden">Focus areas: </span>${venture.tags.map(escapeHtml).join(" &middot; ")}</p>
+        <p class="venture-tags"><span class="visually-hidden">Focus areas: </span>${venture.tags.map(escapeHtml).join(", ")}</p>
         <a class="text-link venture-link" href="${escapeHtml(venture.url)}"${target}>
           ${escapeHtml(venture.linkLabel)}
         </a>
@@ -174,7 +222,7 @@ function renderProjects() {
         <h3 class="project-title">${escapeHtml(project.title)}</h3>
         <p class="project-meta meta">${escapeHtml(project.category)}, ${escapeHtml(project.year)}</p>
         <p class="project-copy">${escapeHtml(project.description)}</p>
-        <p class="project-tags">${project.tags.map(escapeHtml).join(" &middot; ")}</p>
+        <p class="project-tags">${project.tags.map(escapeHtml).join(", ")}</p>
       </div>
     </article>`).join("");
 }
@@ -320,7 +368,7 @@ function setupHeader() {
 }
 
 /**
- * Theme toggle. Dark is the default for every visitor; light is an explicit
+ * Theme toggle. Light is the default for every visitor; dark is an explicit
  * choice. The palette itself is switched by CSS via [data-theme] on the root
  * element; this only records the choice and keeps the label accurate.
  */
@@ -328,7 +376,7 @@ function setupThemeToggle() {
   const toggle = qs("[data-theme-toggle]");
   if (!toggle) return;
   const root = document.documentElement;
-  const activeTheme = () => (root.dataset.theme === "light" ? "light" : "dark");
+  const activeTheme = () => (root.dataset.theme === "dark" ? "dark" : "light");
 
   const syncLabel = () => {
     toggle.setAttribute(
@@ -703,7 +751,7 @@ function setupDemo() {
   };
   const showTip = clientX => {
     const { time, x } = timeAt(clientX);
-    tip.textContent = `${formatTime(time)} · ${chapters[chapterAt(time)].label}`;
+    tip.textContent = `${formatTime(time)}, ${chapters[chapterAt(time)].label}`;
     tip.style.left = `${x}px`;
     tip.hidden = false;
   };
@@ -858,6 +906,8 @@ function setupCopyEmail() {
 
 /* --------------------------------------------------------------------- init */
 
+renderCaseStudies();
+renderProjectIndex();
 renderFeatured();
 renderVentures();
 renderProjects();
