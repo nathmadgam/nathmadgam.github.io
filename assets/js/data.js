@@ -325,7 +325,7 @@ export const caseStudies = [
     ],
     image: "assets/work/faber-fortis.webp",
     imageAlt: "The Faber & Fortis homepage: a covered cedar pergola at dusk with the headline Builder for Spokane and North Idaho",
-    links: [{ label: "View the live preview", url: "https://faber-fortis-v4.datalprojects.workers.dev/" }],
+    links: [{ label: "View the live preview", url: "https://faber-fortis.datalprojects.workers.dev/" }],
   },
   {
     name: "FESCA Remote Reception",
@@ -441,7 +441,7 @@ export const caseStudies = [
 export const projectIndex = [
   { year: "2026", name: "Eco-Green Construction", kind: "Company website", role: "Design and development", url: "https://eco-green.asia/" },
   { year: "2026", name: "FESCA Remote Reception", kind: "Real-time hotel system", role: "Full-stack development" },
-  { year: "2026", name: "Faber & Fortis Construction Co.", kind: "Homepage redesign", role: "Design and development", url: "https://faber-fortis-v4.datalprojects.workers.dev/" },
+  { year: "2026", name: "Faber & Fortis Construction Co.", kind: "Homepage redesign", role: "Design and development", url: "https://faber-fortis.datalprojects.workers.dev/" },
   { year: "2026", name: "BetterGov LGU portals", kind: "Civic technology", role: "Maintainer", url: "https://lgu.bettergov.ph/" },
   { year: "2026", name: "DPLocker", kind: "Desktop software", role: "Sole developer", url: "https://github.com/nathmadgam/DPLocker" },
   { year: "2026", name: "Nature UI", kind: "Roblox UI framework", role: "Author", url: "https://github.com/nathmadgam/nature-ui" },
