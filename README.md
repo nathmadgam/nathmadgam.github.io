@@ -10,37 +10,36 @@ Plain HTML, CSS and ES modules. No framework, no build step, no dependencies.
 **[Open the site](https://nathmadgam.github.io/)** | [Start a project](https://datalprojects.com/contact) | [Cynex Services on Discord](https://discord.gg/Pnjjkc6FHY)
 
 <p align="center">
-  <a href="https://nathmadgam.github.io/"><img src="./assets/readme/site-preview.webp" width="100%" alt="The first screen of the site: a red title band with the name Nathaniel Madrid, Chief Technology Officer of DATAL Projects, and a framed portrait, above the Features and Applications lists."></a>
+  <a href="https://nathmadgam.github.io/"><img src="./assets/readme/site-preview.webp" width="100%" alt="The first screen of the site: dark ground, the name Nathaniel Madrid in a heavy monospace face with a rotating line beneath it, and a demo recording drawn live in characters on the right."></a>
 </p>
 
 ## What the page shows
 
-The page is laid out like an engineer's datasheet. A red title band introduces
-Nathaniel Madrid, Chief Technology Officer of DATAL Projects, followed by Features,
-Applications and a block diagram of the four kinds of work he ships.
-
-1. **Selected work.** Software first, then Roblox. Each entry runs the same stations:
-   brief, what was built, stack, client, role and links.
-2. **Roblox system demos.** Designed thumbnails cut from the recordings; each opens
-   the full video.
-3. **Live games**, **all projects**, **client reviews**, **how I work** with the
-   contract viewer, **certifications**, **companies and communities** and a **timeline**.
-4. **Start a project.** A closing red band with the contact channels.
+1. **Hero.** Name, Chief Technology Officer of DATAL Projects, a rotating line of what he
+   builds, and a reel that draws the demo recordings live in characters. Hover shows the
+   real footage; buttons switch recordings.
+2. **Work.** Every project as a picture tile, filterable by Web, Real-time, Desktop and
+   Roblox. Hover plays the recording silently; selecting a tile opens a full view with the
+   brief, what was built, stack, client, role and links. FESCA and Nature UI are shown as
+   labelled illustrations.
+3. **Client reviews**, **how I work** with the contract viewer, **about** (timeline,
+   certifications, companies, communities, BetterGov portals) and **start a project**.
 
 ## Design rules
 
-**Colour.** Bond paper `#fbfbfa`, ink `#16181b`, secondary `#44484f`, gray section
-bars `#e7e5df`, and one signal red `#bf331a` for the title band, the closing band and
-primary actions.
+**Colour.** Dark ground `#0b0d0c`, raised `#111513`, ink `#e9f2ea`, one green accent
+`#7dd68f` for actions and light. No glows.
 
-**Type.** Barlow for text and Barlow Condensed for headings, self-hosted in
-`assets/fonts/`.
+**Type.** Martian Mono, self-hosted in `assets/fonts/`.
 
-**Surfaces.** No outlined boxes. Grouping comes from tinted rows, gray section bars
-and soft shadows on screenshots.
+**Surfaces.** No outlined boxes or square icons. Grouping comes from spacing, raised
+grounds and soft shadows.
 
-**Copy.** Short sentences, sentence case, no dashes as punctuation and no dot
-separators.
+**Motion.** Headings decode once as they enter, tiles lift and play on hover, the reel
+renders at about 18 frames a second while visible. `prefers-reduced-motion` turns the
+motion off.
+
+**Copy.** Short sentences, sentence case, no dashes as punctuation and no dot separators.
 
 ## Structure
 
@@ -49,9 +48,9 @@ index.html             markup, metadata and the inline SVG icon sprite
 assets/css/styles.css  design tokens and all component styles
 assets/js/app.js       rendering and behaviour (ES module)
 assets/js/data.js      case studies, project index, games, ventures, reviews and more
-assets/work/           case study screenshots (1200x750 WebP)
+assets/work/           case study screenshots and illustrations (1200x750 WebP)
 assets/thumbs/         designed demo thumbnails (1200x675 WebP)
-assets/fonts/          self-hosted Barlow and Barlow Condensed
+assets/fonts/          self-hosted Martian Mono
 assets/posters/        video poster frames
 assets/cached-media/   Roblox, Discord and venture images
 assets/contract-pages/ contract page previews

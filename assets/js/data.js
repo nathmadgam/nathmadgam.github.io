@@ -340,8 +340,10 @@ export const caseStudies = [
       "Unanswered calls forward to backup staff after 30 seconds, and every call is logged with its outcome.",
       "Version 2 adds several hotels, self check-in with a video ID check, door PINs for smart locks, express checkout, housekeeping and luggage lockers.",
     ],
+    image: "assets/work/fesca.webp",
+    imageAlt: "Illustration of the FESCA reception tablet with Japanese and International Assistance buttons, ringing a staff phone with an incoming video call",
     links: [],
-    note: "Private client system. A walkthrough is available on request.",
+    note: "Private client system, shown as an illustration. A walkthrough is available on request.",
   },
   {
     name: "DPLocker",
@@ -429,6 +431,8 @@ export const caseStudies = [
       "Components lay themselves out, so a full settings window takes a few lines instead of hand-placed frames.",
       "Themes switch at runtime without rebuilding the interface.",
     ],
+    image: "assets/work/nature-ui.webp",
+    imageAlt: "Illustration of a Nature UI settings window with tabs, toggles, sliders and theme colours over a Roblox scene",
     links: [{ label: "Source on GitHub", url: "https://github.com/nathmadgam/nature-ui" }],
   },
 ];
