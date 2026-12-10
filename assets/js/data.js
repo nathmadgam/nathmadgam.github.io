@@ -323,7 +323,7 @@ export const caseStudies = [
       "Frequently asked questions with topic filters, and a fixed call, email and estimate bar on phones.",
       "GeneralContractor structured data and link previews so the business reads well in search and when shared.",
     ],
-    image: "assets/work/faber-fortis.webp",
+    image: "assets/work/faber-fortis.webp?v=2026-12-10j",
     imageAlt: "The Faber & Fortis homepage: a covered cedar pergola at dusk with the headline Builder for Spokane and North Idaho",
     links: [{ label: "View the live preview", url: "https://faber-fortis.datalprojects.workers.dev/" }],
   },
