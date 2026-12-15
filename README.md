@@ -10,32 +10,32 @@ Plain HTML, CSS and ES modules. No framework, no build step, no dependencies.
 **[Open the site](https://nathmadgam.github.io/)** | [Start a project](https://datalprojects.com/contact) | [Cynex Services on Discord](https://discord.gg/Pnjjkc6FHY)
 
 <p align="center">
-  <a href="https://nathmadgam.github.io/"><img src="./assets/readme/site-preview.webp" width="100%" alt="The first screen of the site: a warm light grey page of rounded cards with a pill header, an intro card with a small portrait and the headline, an about card, a green demo card, a CV card and large project pictures."></a>
+  <a href="https://nathmadgam.github.io/"><img src="./assets/readme/site-preview.webp" width="100%" alt="The first screen of the site: a white page with a dotted background, the headline I build the software your business runs on with the second half in green, and a tabbed panel showing a project picture."></a>
 </p>
 
 ## What the page shows
 
-1. **Intro grid.** A bento of cards: portrait and headline, a short about with View My Work,
-   the Burgeran! systems demo, the CV download, two large project pictures and expertise.
-2. **Selected work.** Every project as a numbered row with a thumbnail, filterable by Web,
-   Real-time, Desktop and Roblox. Hovering shows a floating preview; selecting a row opens a
-   full view with the recording or picture, brief, what was built, stack, role and links.
-   FESCA and Nature UI are shown as labelled illustrations.
-3. **Client reviews**, **how I work** with the contract viewer, **about** (timeline,
-   certifications, companies, communities, BetterGov portals) and **start a project**.
+1. **Hero.** Headline, a short introduction, Start a Project, and a tabbed panel that cycles
+   through a business website, a real-time system, a desktop tool, a Roblox game and civic portals.
+2. **Services.** Rows for each kind of work with tech tags and the projects behind them.
+3. **Selected work.** Every project as a card, filterable by Web, Real-time, Desktop and Roblox.
+   Recordings play on hover; selecting a card opens a full view with the brief, what was built,
+   stack, role and links. FESCA and Nature UI are shown as labelled illustrations.
+4. **Why clients work with me**, the **four stages** with the contract viewer, **tools**,
+   **reviews**, **about** (timeline, certifications, companies, BetterGov portals), **FAQ** and contact.
 
 ## Design rules
 
-**Colour.** Warm grey ground `#ebeae7`, card `#f8f8f6`, near black `#161616` for
-buttons and the contact card, one green accent `#1f8a5b`.
+**Colour.** Matches DATAL Projects: white ground, ink `#0c1a13`, green `#0f7a45` for actions,
+mint `#f3f8f3` bands and a lime `#c6f432` contact band.
 
-**Type.** Geist, self-hosted in `assets/fonts/`.
+**Type.** Plus Jakarta Sans for headings and Inter for text, self-hosted in `assets/fonts/`.
 
-**Layout.** A bento grid of rounded cards, a numbered work list with picture
-previews, a stats card and a dark contact card. No outlined boxes or square icons.
+**Layout.** The DATAL Projects system: sticky glass navigation, hairline rows, 2px corners,
+card grids and alternating white and mint sections.
 
-**Motion.** Cards rise in as they enter, work rows show a floating preview on hover,
-stats count up once. `prefers-reduced-motion` turns the motion off.
+**Motion.** The hero panel rotates, sections rise in as they enter, cards lift and play on
+hover, stats count up once. `prefers-reduced-motion` turns the motion off.
 
 **Copy.** Short sentences, sentence case, no dashes as punctuation and no dot separators.
 
@@ -48,7 +48,7 @@ assets/js/app.js       rendering and behaviour (ES module)
 assets/js/data.js      case studies, project index, games, ventures, reviews and more
 assets/work/           case study screenshots and illustrations (1200x750 WebP)
 assets/thumbs/         designed demo thumbnails (1200x675 WebP)
-assets/fonts/          self-hosted Geist
+assets/fonts/          self-hosted Plus Jakarta Sans and Inter
 assets/posters/        video poster frames
 assets/cached-media/   Roblox, Discord and venture images
 assets/contract-pages/ contract page previews

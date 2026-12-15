@@ -9,7 +9,7 @@ import {
   discordServers,
   reviews,
   caseStudies,
-} from "./data.js?v=2026-12-15a";
+} from "./data.js?v=2026-12-15b";
 
 const CONTACT_EMAIL = "nathanielmadridgaminde@proton.me";
 const qs = (s, r = document) => r.querySelector(s);
@@ -19,7 +19,7 @@ const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const external = url => (/^https?:/.test(url) ? ' target="_blank" rel="noopener noreferrer"' : "");
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
-const pad = n => String(n).padStart(2, "0");
+const firstSentence = text => (String(text).match(/^.*?[.!?](?=\s|$)/) ?? [text])[0];
 
 const CATEGORY = {
   "Eco-Green Construction": "web",
@@ -39,55 +39,177 @@ const items = [
     cat: "roblox", image: project.poster, video: project.video, data: project,
   })),
 ];
+const byTitle = title => items.find(i => i.title === title);
 
-/* -------------------------------------------------------------- work list */
+/* ---------------------------------------------------------------- showcase */
 
-function renderWork() {
-  const list = qs("[data-work-list]");
-  if (!list) return;
-  list.innerHTML = items.map((item, i) => `
-    <li data-cat="${item.cat}">
-      <button type="button" class="work-row" data-index="${i}" data-peek-src="${esc(item.image || "")}">
-        <span class="work-num">${pad(i + 1)}</span>
-        <span class="work-thumb">${item.image ? `<img src="${esc(item.image)}" alt="" loading="lazy" width="120" height="80">` : ""}</span>
-        <span class="work-name">${esc(item.title)}</span>
-        <span class="work-meta"><span>${esc(item.type)}</span><span>${esc(item.year)}</span></span>
-        <span class="circle work-go" aria-hidden="true">${icon("arrow")}</span>
-      </button>
-    </li>`).join("");
-  const count = qs("[data-work-count]");
-  if (count) count.textContent = `(${pad(items.length)})`;
-  list.addEventListener("click", event => {
-    const row = event.target.closest(".work-row");
-    if (row) openSheet(items[Number(row.dataset.index)]);
+const SHOWCASE = [
+  { label: "Business Website", title: "Eco-Green Construction" },
+  { label: "Real-time System", title: "FESCA Remote Reception" },
+  { label: "Desktop Tool", title: "DPLocker" },
+  { label: "Roblox Game", title: "Burgeran!" },
+  { label: "Civic Portals", title: "BetterGov LGU portals" },
+];
+
+function setupShowcase() {
+  const root = qs("[data-showcase]");
+  if (!root) return;
+  const tabs = qs("[data-showcase-tabs]", root);
+  const frame = qs("[data-showcase-frame]", root);
+  const caption = qs("[data-showcase-caption]", root);
+  const open = qs("[data-showcase-open]", root);
+  let index = 0, timer = 0, touched = false;
+
+  tabs.innerHTML = SHOWCASE.map((s, i) => `<button type="button" role="tab" id="sc-tab-${i}" aria-selected="${i === 0}" aria-controls="sc-panel" data-i="${i}">${esc(s.label)}</button>`).join("");
+  frame.id = "sc-panel";
+  frame.setAttribute("role", "tabpanel");
+
+  const show = i => {
+    index = (i + SHOWCASE.length) % SHOWCASE.length;
+    const item = byTitle(SHOWCASE[index].title);
+    qsa("button", tabs).forEach((b, k) => b.setAttribute("aria-selected", String(k === index)));
+    frame.setAttribute("aria-labelledby", `sc-tab-${index}`);
+    frame.innerHTML = `<img src="${esc(item.image)}" alt="${esc(item.data.imageAlt || item.title)}" width="1200" height="750"><figcaption><strong>${esc(item.title)}</strong><span>${esc(item.data.client || item.type)}</span></figcaption>`;
+    caption.textContent = firstSentence(item.data.summary || item.data.description);
+    if (!reduced) { frame.classList.remove("is-swapping"); void frame.offsetWidth; frame.classList.add("is-swapping"); }
+  };
+  const stop = () => { touched = true; clearInterval(timer); };
+
+  tabs.addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]");
+    if (b) { stop(); show(Number(b.dataset.i)); }
   });
-  setupPeek(list);
+  tabs.addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    stop(); show(index + (e.key === "ArrowRight" ? 1 : -1));
+    qsa("button", tabs)[index].focus();
+  });
+  frame.addEventListener("click", () => openSheet(byTitle(SHOWCASE[index].title)));
+  open.addEventListener("click", () => openSheet(byTitle(SHOWCASE[index].title)));
+  show(0);
+
+  if (!reduced) {
+    timer = setInterval(() => { if (!touched && !document.hidden) show(index + 1); }, 6000);
+    root.addEventListener("pointerenter", () => clearInterval(timer));
+    root.addEventListener("pointerleave", () => {
+      if (touched) return;
+      clearInterval(timer);
+      timer = setInterval(() => { if (!document.hidden) show(index + 1); }, 6000);
+    });
+  }
 }
 
-/** A floating preview of the project follows the pointer over the list. */
-function setupPeek(list) {
-  const peek = qs("[data-peek]");
-  if (!peek || !finePointer) return;
-  let x = 0, y = 0, cx = 0, cy = 0, raf = 0, on = false;
-  const loop = () => {
-    cx += (x - cx) * (reduced ? 1 : 0.18);
-    cy += (y - cy) * (reduced ? 1 : 0.18);
-    peek.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
-    if (on) raf = requestAnimationFrame(loop);
-  };
-  list.addEventListener("pointermove", event => {
-    x = event.clientX + 160; y = event.clientY;
-    const row = event.target.closest(".work-row");
-    const src = row?.dataset.peekSrc;
-    if (src) {
-      if (!peek.src.endsWith(src)) peek.src = src;
-      peek.classList.add("is-on");
-      if (!on) { on = true; cx = x; cy = y; raf = requestAnimationFrame(loop); }
-    } else {
-      peek.classList.remove("is-on");
-    }
+/* ---------------------------------------------------------------- services */
+
+const SERVICES = [
+  {
+    title: "Business websites",
+    text: "Fast sites that work on every phone, show up in search and send enquiries straight to the team.",
+    tech: ["HTML", "CSS", "Cloudflare Workers"],
+    work: ["Eco-Green Construction", "Faber & Fortis Construction Co.", "BetterGov LGU portals"],
+  },
+  {
+    title: "Real-time systems",
+    text: "Browser to browser video, live presence and call routing, with no phone lines or app store.",
+    tech: ["WebRTC", "Durable Objects", "WebSockets"],
+    work: ["FESCA Remote Reception"],
+  },
+  {
+    title: "Desktop and security tools",
+    text: "Encrypted tools that keep files private on hardware you carry, with verified updates.",
+    tech: ["Go", "AES-256-GCM", "TOTP"],
+    work: ["DPLocker"],
+  },
+  {
+    title: "Roblox games",
+    text: "Full games with economies, saved progress, NPCs and live events, with game state kept on the server.",
+    tech: ["Luau", "Roblox Studio", "ProfileStore"],
+    work: ["Burgeran!", "Grow and Ride a Pet", "Tumbang Preso"],
+  },
+  {
+    title: "Game systems and interfaces",
+    text: "Reusable systems for other studios: menus, voting, pathfinding, leaderboards and frameworks.",
+    tech: ["Luau", "DataStore", "UI state"],
+    work: ["Nature UI", "Interactive Main Menu", "Map Voting", "Global Donation Board", "Enemy Nextbot", "Tycoon Framework", "Rock Stacking"],
+  },
+];
+
+function renderServices() {
+  const list = qs("[data-services]");
+  if (!list) return;
+  list.innerHTML = SERVICES.map(s => `
+    <li data-reveal>
+      <div>
+        <h3>${esc(s.title)}</h3>
+        <p>${esc(s.text)}</p>
+        <ul class="tags">${s.tech.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>
+      <div class="svc-work">${s.work.map(byTitle).filter(Boolean).map(item => `
+        <button type="button" data-open="${esc(item.title)}"><img src="${esc(item.image)}" alt="" width="52" height="34" loading="lazy">${esc(item.title)}</button>`).join("")}
+      </div>
+    </li>`).join("");
+  list.addEventListener("click", e => {
+    const b = e.target.closest("[data-open]");
+    if (b) openSheet(byTitle(b.dataset.open));
   });
-  list.addEventListener("pointerleave", () => { on = false; cancelAnimationFrame(raf); peek.classList.remove("is-on"); });
+}
+
+/* -------------------------------------------------------------------- work */
+
+function renderWork() {
+  const grid = qs("[data-work-grid]");
+  if (!grid) return;
+  grid.innerHTML = items.map((item, i) => `
+    <li data-cat="${item.cat}">
+      <button type="button" class="work-card" data-index="${i}">
+        <span class="work-media">
+          <img src="${esc(item.image)}" alt="" loading="lazy" width="1200" height="750">
+          ${item.video ? `<span class="play">${icon("play")}Recording</span>` : ""}
+        </span>
+        <span class="work-body">
+          <span class="work-kind">${esc(item.type)}</span>
+          <span class="work-title">${esc(item.title)}</span>
+          <span class="work-go" aria-hidden="true">${icon("arrow")}</span>
+          <span class="work-year">${esc(item.year)}</span>
+        </span>
+      </button>
+    </li>`).join("");
+
+  for (const cat of ["all", "web", "realtime", "desktop", "roblox"]) {
+    const el = qs(`[data-filter-count="${cat}"]`);
+    if (el) el.textContent = String(items.filter(i => cat === "all" || i.cat === cat).length);
+  }
+
+  grid.addEventListener("click", e => {
+    const card = e.target.closest(".work-card");
+    if (card) openSheet(items[Number(card.dataset.index)]);
+  });
+
+  if (finePointer && !reduced) {
+    grid.addEventListener("pointerover", e => {
+      const card = e.target.closest(".work-card");
+      if (!card || card.contains(e.relatedTarget)) return;
+      const item = items[Number(card.dataset.index)];
+      if (!item.video) return;
+      const media = qs(".work-media", card);
+      let v = qs("video", media);
+      if (!v) {
+        v = document.createElement("video");
+        Object.assign(v, { src: item.video, muted: true, loop: true, playsInline: true, preload: "auto" });
+        v.setAttribute("aria-hidden", "true");
+        media.append(v);
+      }
+      v.play().then(() => media.classList.add("is-playing")).catch(() => {});
+    });
+    grid.addEventListener("pointerout", e => {
+      const card = e.target.closest(".work-card");
+      if (!card || card.contains(e.relatedTarget)) return;
+      const media = qs(".work-media", card);
+      const v = qs("video", media);
+      media.classList.remove("is-playing");
+      if (v) v.pause();
+    });
+  }
 }
 
 function setupFilters() {
@@ -99,7 +221,7 @@ function setupFilters() {
     const cat = button.dataset.filter;
     qsa("[data-filter]", bar).forEach(b => b.setAttribute("aria-pressed", String(b === button)));
     let shown = 0;
-    qsa("[data-work-list] > li").forEach(li => {
+    qsa("[data-work-grid] > li").forEach(li => {
       const show = cat === "all" || li.dataset.cat === cat;
       li.hidden = !show;
       if (show && !reduced) {
@@ -125,20 +247,20 @@ function openSheet(item) {
     : `<img src="${esc(item.image)}" alt="${esc(d.imageAlt || item.title)}">`;
   let html;
   if (item.kind === "case") {
-    const links = d.links.map(l => `<a class="btn-dark" href="${esc(l.url)}"${external(l.url)}>${esc(l.label)}${icon("arrow")}</a>`).join("");
+    const links = d.links.map((l, i) => `<a class="btn ${i === 0 ? "btn-green" : "btn-line"}" href="${esc(l.url)}"${external(l.url)}>${esc(l.label)}${icon("out")}</a>`).join("");
     html = `
-      <p class="sheet-lede">${esc(d.summary)}</p>
+      <p>${esc(d.summary)}</p>
       <div class="sheet-built">${d.points.map(p => `<p>${esc(p)}</p>`).join("")}</div>
       <dl class="sheet-facts">
         <div><dt>Stack</dt><dd>${d.stack.map(esc).join(", ")}</dd></div>
         <div><dt>For</dt><dd>${esc(d.client)}</dd></div>
         <div><dt>Role</dt><dd>${esc(d.role)}</dd></div>
       </dl>
-      ${d.note ? `<p class="muted small">${esc(d.note)}</p>` : ""}
+      ${d.note ? `<p class="sheet-note">${esc(d.note)}</p>` : ""}
       ${links ? `<div class="sheet-links">${links}</div>` : ""}`;
   } else {
     html = `
-      <p class="sheet-lede">${esc(d.description)}</p>
+      <p>${esc(d.description)}</p>
       <dl class="sheet-facts"><div><dt>Systems</dt><dd>${d.tags.map(esc).join(", ")}</dd></div></dl>`;
   }
   qs("[data-sheet-content]", dialog).innerHTML = html;
@@ -154,8 +276,64 @@ function setupSheet() {
     const v = qs("video", dialog);
     if (v) { v.pause(); v.removeAttribute("src"); v.load(); }
   });
-  qsa("[data-open]").forEach(el => el.addEventListener("click", () => openSheet(items.find(i => i.title === el.dataset.open))));
-  qsa("[data-video]").forEach(el => el.addEventListener("click", () => openSheet(items.find(i => i.video === el.dataset.video))));
+}
+
+/* ------------------------------------------------------------------ stages */
+
+const STAGE_DETAIL = {
+  Scope: {
+    sub: "Written scope first",
+    steps: ["You send a brief by email, Discord or the DATAL Projects contact page.", "I map the flow, saved data, edge cases and what done looks like.", "You approve the scope, milestones and payment in the contract."],
+    receive: "A signed scope with milestones and a price.",
+  },
+  Build: {
+    sub: "One milestone at a time",
+    steps: ["A working end-to-end version comes early.", "The work is split into clear client, server, interface and data parts.", "You review each milestone before the next one begins."],
+    receive: "Working builds to review at every milestone.",
+  },
+  Test: {
+    sub: "Before every handover",
+    steps: ["Validation and exploit checks on everything the server trusts.", "Disconnects, respawns, failed saves and phone layouts.", "Performance and edge cases fixed before you see them."],
+    receive: "A build that has been through the failure cases, not only the happy path.",
+  },
+  Deliver: {
+    sub: "Source and notes included",
+    steps: ["The code is cleaned and the configuration documented.", "The final build is verified where it will run.", "Source, access and notes are handed over."],
+    receive: "The source, the access and notes on how to extend it.",
+  },
+};
+
+function setupStages() {
+  const tabs = qs("[data-stage-tabs]");
+  const panel = qs("[data-stage-panel]");
+  if (!tabs || !panel) return;
+  tabs.innerHTML = process.map((s, i) => `
+    <li><button type="button" role="tab" id="stage-${i}" aria-controls="stage-panel" aria-selected="${i === 0}" data-i="${i}">
+      <span>${i + 1}</span><strong>${esc(s.title)}</strong><em>${esc(STAGE_DETAIL[s.title]?.sub ?? "")}</em>
+    </button></li>`).join("");
+  panel.id = "stage-panel";
+  panel.setAttribute("role", "tabpanel");
+  let index = 0;
+  const show = i => {
+    index = (i + process.length) % process.length;
+    const s = process[index], d = STAGE_DETAIL[s.title] ?? { steps: [], receive: "" };
+    qsa("button", tabs).forEach((b, k) => b.setAttribute("aria-selected", String(k === index)));
+    panel.setAttribute("aria-labelledby", `stage-${index}`);
+    panel.innerHTML = `
+      <h3>${esc(s.title)}</h3>
+      <p>${esc(s.description)}</p>
+      <ol>${d.steps.map(t => `<li><span>${esc(t)}</span></li>`).join("")}</ol>
+      <p class="receive"><strong>What you receive:</strong> ${esc(d.receive)}</p>`;
+    if (!reduced) { panel.classList.remove("is-swapping"); void panel.offsetWidth; panel.classList.add("is-swapping"); }
+  };
+  tabs.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) show(Number(b.dataset.i)); });
+  tabs.addEventListener("keydown", e => {
+    if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(e.key)) return;
+    e.preventDefault();
+    show(index + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1));
+    qsa("button", tabs)[index].focus();
+  });
+  show(0);
 }
 
 /* ----------------------------------------------------------- other blocks */
@@ -165,37 +343,31 @@ function renderQuotes() {
   if (!box) return;
   const ordered = [...reviews].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0)).slice(0, 6);
   box.innerHTML = ordered.map(r => `
-    <figure class="card quote${r.featured ? " quote-lead" : ""}" data-reveal>
+    <figure class="review${r.featured ? " is-lead" : ""}" data-reveal>
       <span class="stars" role="img" aria-label="${r.rating} out of 5 stars">${icon("star").repeat(r.rating)}</span>
       <blockquote>${esc(r.quote)}</blockquote>
-      <figcaption><strong>${esc(r.name)}</strong>${r.repeatClient ? ", repeat client" : ""}<span>${esc(r.location)}, ${esc(r.price)}, ${esc(r.duration)}</span></figcaption>
+      <figcaption><strong>${esc(r.name)}${r.repeatClient ? ", repeat client" : ""}</strong>${esc(r.location)}, ${esc(r.price)}, ${esc(r.duration)}</figcaption>
     </figure>`).join("");
 }
-
-function renderProcess() {
-  const list = qs("[data-process]");
-  if (list) list.innerHTML = process.map(s => `<li><strong>${esc(s.title)}</strong><span>${esc(s.description)}</span></li>`).join("");
-}
-
-const firstSentence = text => (String(text).match(/^.*?[.!?](?=\s|$)/) ?? [text])[0];
 
 function renderNetwork() {
   const list = qs("[data-network]");
   if (!list) return;
   const rows = [
     ...ventures.map(i => ({ url: i.url, name: i.name, meta: i.role })),
-    ...freelanceProjects.map(i => ({ url: i.url, name: i.name, meta: "Freelance, Roblox studio" })),
     ...robloxGroups.map(i => ({ url: i.url, name: i.name, meta: i.role })),
+    ...freelanceProjects.map(i => ({ url: i.url, name: i.name, meta: "Freelance, Roblox studio" })),
     ...discordServers.map(i => ({ url: i.url, name: i.name, meta: `${i.role}, Discord` })),
     ...publicWork.map(i => ({ url: i.url, name: i.name, meta: i.description })),
     ...games.filter(g => !items.some(it => it.title === g.name)).map(g => ({ url: g.url, name: g.name, meta: `${g.role}, ${g.creator}` })),
   ];
-  list.innerHTML = rows.map(r => `<li><a href="${esc(r.url)}"${external(r.url)}><strong>${esc(r.name)}</strong><span>${esc(r.meta)}</span>${icon("arrow")}</a></li>`).join("");
+  list.innerHTML = rows.map(r => `<li><a href="${esc(r.url)}"${external(r.url)}><strong>${esc(r.name)}</strong><span>${esc(r.meta)}</span></a></li>`).join("");
 }
 
 /* ------------------------------------------------------------------ motion */
 
 function setupReveal() {
+  qsa(".commit-list li, .tools > div, .about-grid article, .work-grid > li").forEach(el => el.setAttribute("data-reveal", ""));
   const els = qsa("[data-reveal]");
   if (reduced || !("IntersectionObserver" in window)) return;
   const later = els.filter(el => el.getBoundingClientRect().top > innerHeight * 0.9);
@@ -209,6 +381,7 @@ function setupReveal() {
       io.unobserve(entry.target);
       entry.target.style.transitionDelay = `${Math.min(i++, 6) * 60}ms`;
       entry.target.classList.add("is-in");
+      setTimeout(() => { entry.target.style.transitionDelay = ""; }, 1200);
     });
   }, { rootMargin: "0px 0px -6% 0px" });
   later.forEach(el => io.observe(el));
@@ -223,9 +396,8 @@ function setupCounters() {
     const el = entry.target, end = Number(el.dataset.count), suffix = el.dataset.suffix ?? "";
     const start = performance.now();
     const tick = now => {
-      const t = Math.min(1, (now - start) / 1200);
-      const v = Math.round(end * (1 - Math.pow(1 - t, 3)));
-      el.textContent = `${v}${suffix}`;
+      const t = Math.min(1, (now - start) / 1100);
+      el.textContent = `${Math.round(end * (1 - Math.pow(1 - t, 3)))}${suffix}`;
       if (t < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -238,7 +410,7 @@ function setupCounters() {
 function setupHeader() {
   const header = qs("[data-header]");
   if (!header) return;
-  const sync = () => header.classList.toggle("is-stuck", scrollY > 8);
+  const sync = () => header.classList.toggle("is-stuck", header.getBoundingClientRect().top <= 0 && scrollY > 40);
   sync();
   addEventListener("scroll", sync, { passive: true });
 }
@@ -284,26 +456,28 @@ function setupContract() {
 }
 
 function setupCopyEmail() {
-  const button = qs("[data-copy-email]");
-  const label = qs("[data-copy-label]", button ?? document);
-  if (!button || !label) return;
-  const original = label.textContent;
-  let timer = 0;
-  button.addEventListener("click", async () => {
-    let ok = false;
-    try { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } catch (e) { ok = false; }
-    label.textContent = ok ? "Email address copied" : CONTACT_EMAIL;
-    clearTimeout(timer);
-    timer = setTimeout(() => { label.textContent = original; }, 2400);
+  qsa("[data-copy-email]").forEach(button => {
+    const label = qs("[data-copy-label]", button) ?? button;
+    const original = label.textContent;
+    let timer = 0;
+    button.addEventListener("click", async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } catch (e) { ok = false; }
+      label.textContent = ok ? "Email address copied" : CONTACT_EMAIL;
+      clearTimeout(timer);
+      timer = setTimeout(() => { label.textContent = original; }, 2400);
+    });
   });
 }
 
+setupShowcase();
+renderServices();
 renderWork();
 renderQuotes();
-renderProcess();
 renderNetwork();
 setupFilters();
 setupSheet();
+setupStages();
 setupHeader();
 setupMobileNav();
 setupContract();
