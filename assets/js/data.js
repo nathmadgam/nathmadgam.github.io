@@ -152,6 +152,18 @@ export const projects = [
 /** @type {RobloxGame[]} */
 export const games = [
   {
+    name: "Grow and Ride a Pet",
+    id: "77833159614484",
+    idType: "place",
+    universeId: "10773114263",
+    creator: "Just Bored Productions",
+    role: "Developer",
+    url: "https://www.roblox.com/games/77833159614484/Grow-and-Ride-a-Pet",
+    description: "Grab eggs from the wild, hatch pets, and grow them into mounts you can ride and fly across ten zones.",
+    cachedImage: "assets/work/grow-and-ride-a-pet.webp",
+    fallback: "assets/fallbacks/grow-your-pet.svg",
+  },
+  {
     name: "Tumbang Preso",
     id: "99070037871335",
     idType: "place",
@@ -267,6 +279,7 @@ export const process = [
 /** @type {RobloxGroup[]} */
 export const robloxGroups = [
   { name: "SOL Co.", groupId: "153339776", role: "Main developer", description: "Creative Roblox community with development and systems contributions.", url: "https://www.roblox.com/communities/153339776/SOL-Co", cachedImage: "assets/cached-media/group-sol.webp", fallback: "assets/fallbacks/group-sol.svg", cacheName: "group-sol.webp" },
+  { name: "Just Bored Productions", groupId: "34860998", role: "Developer", description: "The Roblox studio behind Grow and Ride a Pet.", url: "https://www.roblox.com/communities/34860998", fallback: "assets/fallbacks/group-skydda.svg" },
   { name: "Skydda Concord Studio", groupId: "81081641", role: "Developer", description: "Independent Roblox studio behind collaborative experience development.", url: "https://www.roblox.com/communities/81081641/Skydda-Concord-Studio", cachedImage: "assets/cached-media/group-skydda.webp", fallback: "assets/fallbacks/group-skydda.svg", cacheName: "group-skydda.webp" },
   { name: "Corebound Games", groupId: "312003009", role: "Admin", description: "Roblox game studio focused on building and organizing new projects.", url: "https://www.roblox.com/communities/312003009/Corebound-Games", cachedImage: "assets/cached-media/group-corebound.webp", fallback: "assets/fallbacks/group-corebound.svg", cacheName: "group-corebound.webp" },
 ];
@@ -401,6 +414,23 @@ export const caseStudies = [
     links: [{ label: "Play on Roblox", url: "https://www.roblox.com/games/78409188692335/Burgeran" }],
   },
   {
+    name: "Grow and Ride a Pet",
+    kind: "Roblox game",
+    client: "Just Bored Productions",
+    role: "Developer",
+    year: "2026",
+    stack: ["Luau", "Roblox Studio"],
+    summary: "A pet simulator where players grab eggs from the wild, outrun their guardians, then hatch, feed and grow their pets into mounts they can ride across ten zones or fly through the skies.",
+    points: [
+      "Egg runs with chasing guardians and rising walls, a pet collection that grows on the player's plot and keeps earning while they are away.",
+      "A trading lobby and market for pets and Gems, wild events with rare mutations, and built in Auto Rejoin and Auto Train.",
+      "Launched in October 2026, with more than 80,000 visits.",
+    ],
+    image: "assets/work/grow-and-ride-a-pet.webp",
+    imageAlt: "Grow and Ride a Pet key art: a Roblox player riding a white and gold winged pet above floating islands",
+    links: [{ label: "Play on Roblox", url: "https://www.roblox.com/games/77833159614484/Grow-and-Ride-a-Pet" }],
+  },
+  {
     name: "Tumbang Preso",
     kind: "Roblox game, beta",
     client: "Disenyo",
@@ -446,6 +476,7 @@ export const projectIndex = [
   { year: "2026", name: "DPLocker", kind: "Desktop software", role: "Sole developer", url: "https://github.com/nathmadgam/DPLocker" },
   { year: "2026", name: "Nature UI", kind: "Roblox UI framework", role: "Author", url: "https://github.com/nathmadgam/nature-ui" },
   { year: "2026", name: "Burgeran!", kind: "Roblox game, Cly Games", role: "Lead developer", url: "https://www.roblox.com/games/78409188692335/Burgeran" },
+  { year: "2026", name: "Grow and Ride a Pet", kind: "Roblox game, Just Bored Productions", role: "Developer", url: "https://www.roblox.com/games/77833159614484/Grow-and-Ride-a-Pet" },
   { year: "2026", name: "Tumbang Preso", kind: "Roblox game, Disenyo", role: "Developer", url: "https://www.roblox.com/games/99070037871335/Tumbang-Preso" },
   { year: "2024", name: "Roblox system demos", kind: "Game systems", role: "Programmer", url: "#work" },
 ];

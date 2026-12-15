@@ -9,7 +9,7 @@ import {
   discordServers,
   reviews,
   caseStudies,
-} from "./data.js?v=2026-12-13a";
+} from "./data.js?v=2026-12-15a";
 
 const CONTACT_EMAIL = "nathanielmadridgaminde@proton.me";
 const qs = (s, r = document) => r.querySelector(s);
