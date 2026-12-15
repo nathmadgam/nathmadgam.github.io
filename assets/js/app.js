@@ -4,12 +4,11 @@ import {
   games,
   freelanceProjects,
   publicWork,
-  process,
   robloxGroups,
   discordServers,
   reviews,
   caseStudies,
-} from "./data.js?v=2026-12-15c";
+} from "./data.js?v=2026-12-15e";
 
 const CONTACT_EMAIL = "nathanielmadridgaminde@proton.me";
 const qs = (s, r = document) => r.querySelector(s);
@@ -298,50 +297,68 @@ function setupSheet() {
 
 /* ------------------------------------------------------------------ stages */
 
-const STAGE_DETAIL = {
-  Scope: {
-    sub: "Written scope first",
-    steps: ["You send a brief by email, Discord or the DATAL Projects contact page.", "I map the flow, saved data, edge cases and what done looks like.", "You approve the scope, milestones and payment in the contract."],
-    receive: "A signed scope with milestones and a price.",
+const MILESTONES = [
+  {
+    title: "Brief and scope", sub: "Agreement and Schedule A", doc: "Schedule A",
+    text: "You describe what you need. We agree what gets built in Phase 1 and Phase 2, the dates, the revisions and the price.",
+    steps: ["You send a brief by email, Discord or the DATAL Projects contact page.", "I write the scope for both halves, with acceptance criteria.", "We both sign the agreement and Schedule A."],
+    receive: "A signed scope and a fixed price split into two equal payments.",
   },
-  Build: {
-    sub: "One milestone at a time",
-    steps: ["A working end-to-end version comes early.", "The work is split into clear client, server, interface and data parts.", "You review each milestone before the next one begins."],
-    receive: "Working builds to review at every milestone.",
+  {
+    title: "First 50% to start", sub: "Proof of payment", doc: "Form B",
+    text: "You pay the first half and record it in the contract with your proof of payment. Work starts when I confirm it has cleared.",
+    steps: ["You pay 50% by the method in Schedule A.", "You add the amount, reference and proof to Form B.", "I confirm receipt and Phase 1 starts that day."],
+    receive: "A dated receipt in the contract and a start date.",
   },
-  Test: {
-    sub: "Before every handover",
-    steps: ["Validation and exploit checks on everything the server trusts.", "Disconnects, respawns, failed saves and phone layouts.", "Performance and edge cases fixed before you see them."],
-    receive: "A build that has been through the failure cases, not only the happy path.",
+  {
+    title: "Phase 1", sub: "Build and review", doc: "Review builds",
+    text: "I build the Phase 1 deliverables and share progress as it happens. You review the work against the scope.",
+    steps: ["A working version comes early, then grows.", "You review it against the Phase 1 acceptance criteria.", "Revisions within the agreed rounds are fixed."],
+    receive: "Review builds or previews of the Phase 1 work.",
   },
-  Deliver: {
-    sub: "Source and notes included",
-    steps: ["The code is cleaned and the configuration documented.", "The final build is verified where it will run.", "Source, access and notes are handed over."],
-    receive: "The source, the access and notes on how to extend it.",
+  {
+    title: "Midpoint sign-off", sub: "Both signatures", doc: "Form C",
+    text: "Nothing moves on until we both sign that Phase 1 matches the scope. You are not asked to pay the second half before that.",
+    steps: ["Each Phase 1 deliverable is ticked as accepted.", "Anything carried into Phase 2 is written down.", "We both sign Form C."],
+    receive: "A signed record that Phase 1 is complete.",
   },
-};
+  {
+    title: "Second 50%", sub: "Proof of payment", doc: "Form D",
+    text: "With the midpoint signed, you pay the second half and record it the same way. Phase 2 starts when I confirm it.",
+    steps: ["You pay the remaining 50%.", "You add the amount, reference and proof to Form D.", "I confirm receipt and Phase 2 starts that day."],
+    receive: "A dated receipt in the contract and the Phase 2 start date.",
+  },
+  {
+    title: "Phase 2 and handover", sub: "Final sign-off", doc: "Form E",
+    text: "I finish and deliver Phase 2. When you accept it, everything is handed over and the licence to the work becomes yours.",
+    steps: ["Phase 2 is built, reviewed and revised.", "Source, access and setup notes are handed over.", "We both sign Form E and the project is complete."],
+    receive: "The source, the access, the licence and notes on how to extend it.",
+  },
+];
 
 function setupStages() {
   const tabs = qs("[data-stage-tabs]");
   const panel = qs("[data-stage-panel]");
   if (!tabs || !panel) return;
-  tabs.innerHTML = process.map((s, i) => `
+  tabs.innerHTML = MILESTONES.map((s, i) => `
     <li><button type="button" role="tab" id="stage-${i}" aria-controls="stage-panel" aria-selected="${i === 0}" data-i="${i}">
-      <span>${i + 1}</span><strong>${esc(s.title)}</strong><em>${esc(STAGE_DETAIL[s.title]?.sub ?? "")}</em>
+      <span>${i + 1}</span><strong>${esc(s.title)}</strong><em>${esc(s.sub)}</em>
     </button></li>`).join("");
   panel.id = "stage-panel";
   panel.setAttribute("role", "tabpanel");
   let index = 0;
   const show = i => {
-    index = (i + process.length) % process.length;
-    const s = process[index], d = STAGE_DETAIL[s.title] ?? { steps: [], receive: "" };
+    index = (i + MILESTONES.length) % MILESTONES.length;
+    const s = MILESTONES[index];
     qsa("button", tabs).forEach((b, k) => b.setAttribute("aria-selected", String(k === index)));
     panel.setAttribute("aria-labelledby", `stage-${index}`);
     panel.innerHTML = `
+      <p class="stage-doc">Step ${index + 1} of ${MILESTONES.length}<span>${esc(s.doc)}</span></p>
       <h3>${esc(s.title)}</h3>
-      <p>${esc(s.description)}</p>
-      <ol>${d.steps.map(t => `<li><span>${esc(t)}</span></li>`).join("")}</ol>
-      <p class="receive"><strong>What you receive:</strong> ${esc(d.receive)}</p>`;
+      <p>${esc(s.text)}</p>
+      <ol>${s.steps.map(t => `<li><span>${esc(t)}</span></li>`).join("")}</ol>
+      <p class="receive"><strong>What you receive:</strong> ${esc(s.receive)}</p>
+      <div class="stage-progress" aria-hidden="true">${MILESTONES.map((_, k) => `<i class="${k <= index ? "on" : ""}"></i>`).join("")}</div>`;
     if (!reduced) { panel.classList.remove("is-swapping"); void panel.offsetWidth; panel.classList.add("is-swapping"); }
   };
   tabs.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) show(Number(b.dataset.i)); });
@@ -385,24 +402,40 @@ function renderNetwork() {
 /* ------------------------------------------------------------------ motion */
 
 function setupReveal() {
-  qsa(".commit-list li, .tools > div, .about-grid article, .work-grid > li").forEach(el => el.setAttribute("data-reveal", ""));
+  qsa(".commit-list li, .tools > div, .about-grid article, .cert-grid > li, .work-grid > li").forEach(el => el.setAttribute("data-reveal", ""));
   const els = qsa("[data-reveal]");
   if (reduced || !("IntersectionObserver" in window)) return;
   const later = els.filter(el => el.getBoundingClientRect().top > innerHeight * 0.9);
   if (!later.length) return;
   later.forEach(el => el.classList.add("reveal-later"));
-  document.documentElement.classList.add("can-reveal");
+  const show = (el, delay = 0) => {
+    if (el.classList.contains("is-in")) return;
+    el.style.transitionDelay = `${delay}ms`;
+    el.classList.add("is-in");
+    setTimeout(() => { el.style.transitionDelay = ""; }, 1200);
+  };
+  // Content is only hidden once the observer has proved it runs, so nothing can stay invisible.
+  let armed = false;
   const io = new IntersectionObserver(entries => {
+    if (!armed) { armed = true; document.documentElement.classList.add("can-reveal"); }
     let i = 0;
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       io.unobserve(entry.target);
-      entry.target.style.transitionDelay = `${Math.min(i++, 6) * 60}ms`;
-      entry.target.classList.add("is-in");
-      setTimeout(() => { entry.target.style.transitionDelay = ""; }, 1200);
+      show(entry.target, Math.min(i++, 6) * 60);
     });
   }, { rootMargin: "0px 0px -6% 0px" });
   later.forEach(el => io.observe(el));
+  // Backstop for throttled observers: anything already on screen is shown on scroll.
+  let ticking = false;
+  addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      later.forEach(el => { if (el.getBoundingClientRect().top < innerHeight) { io.unobserve(el); show(el); } });
+    });
+  }, { passive: true });
 }
 
 function setupCounters() {
