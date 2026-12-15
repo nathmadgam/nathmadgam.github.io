@@ -10,34 +10,32 @@ Plain HTML, CSS and ES modules. No framework, no build step, no dependencies.
 **[Open the site](https://nathmadgam.github.io/)** | [Start a project](https://datalprojects.com/contact) | [Cynex Services on Discord](https://discord.gg/Pnjjkc6FHY)
 
 <p align="center">
-  <a href="https://nathmadgam.github.io/"><img src="./assets/readme/site-preview.webp" width="100%" alt="The first screen of the site: dark ground, the name Nathaniel Madrid in a heavy monospace face with a rotating line beneath it, and a demo recording drawn live in characters on the right."></a>
+  <a href="https://nathmadgam.github.io/"><img src="./assets/readme/site-preview.webp" width="100%" alt="The first screen of the site: a warm light grey page of rounded cards with a pill header, an intro card with a small portrait and the headline, an about card, a green demo card, a CV card and large project pictures."></a>
 </p>
 
 ## What the page shows
 
-1. **Hero.** Name, Chief Technology Officer of DATAL Projects, a rotating line of what he
-   builds, and a reel that draws the demo recordings live in characters. Hover shows the
-   real footage; buttons switch recordings.
-2. **Work.** Every project as a picture tile, filterable by Web, Real-time, Desktop and
-   Roblox. Hover plays the recording silently; selecting a tile opens a full view with the
-   brief, what was built, stack, client, role and links. FESCA and Nature UI are shown as
-   labelled illustrations.
+1. **Intro grid.** A bento of cards: portrait and headline, a short about with View My Work,
+   the Burgeran! systems demo, the CV download, two large project pictures and expertise.
+2. **Selected work.** Every project as a numbered row with a thumbnail, filterable by Web,
+   Real-time, Desktop and Roblox. Hovering shows a floating preview; selecting a row opens a
+   full view with the recording or picture, brief, what was built, stack, role and links.
+   FESCA and Nature UI are shown as labelled illustrations.
 3. **Client reviews**, **how I work** with the contract viewer, **about** (timeline,
    certifications, companies, communities, BetterGov portals) and **start a project**.
 
 ## Design rules
 
-**Colour.** Dark ground `#0b0d0c`, raised `#111513`, ink `#e9f2ea`, one green accent
-`#7dd68f` for actions and light. No glows.
+**Colour.** Warm grey ground `#ebeae7`, card `#f8f8f6`, near black `#161616` for
+buttons and the contact card, one green accent `#1f8a5b`.
 
-**Type.** Martian Mono, self-hosted in `assets/fonts/`.
+**Type.** Geist, self-hosted in `assets/fonts/`.
 
-**Surfaces.** No outlined boxes or square icons. Grouping comes from spacing, raised
-grounds and soft shadows.
+**Layout.** A bento grid of rounded cards, a numbered work list with picture
+previews, a stats card and a dark contact card. No outlined boxes or square icons.
 
-**Motion.** Headings decode once as they enter, tiles lift and play on hover, the reel
-renders at about 18 frames a second while visible. `prefers-reduced-motion` turns the
-motion off.
+**Motion.** Cards rise in as they enter, work rows show a floating preview on hover,
+stats count up once. `prefers-reduced-motion` turns the motion off.
 
 **Copy.** Short sentences, sentence case, no dashes as punctuation and no dot separators.
 
@@ -50,7 +48,7 @@ assets/js/app.js       rendering and behaviour (ES module)
 assets/js/data.js      case studies, project index, games, ventures, reviews and more
 assets/work/           case study screenshots and illustrations (1200x750 WebP)
 assets/thumbs/         designed demo thumbnails (1200x675 WebP)
-assets/fonts/          self-hosted Martian Mono
+assets/fonts/          self-hosted Geist
 assets/posters/        video poster frames
 assets/cached-media/   Roblox, Discord and venture images
 assets/contract-pages/ contract page previews
