@@ -9,7 +9,7 @@ import {
   discordServers,
   reviews,
   caseStudies,
-} from "./data.js?v=2026-12-15b";
+} from "./data.js?v=2026-12-15c";
 
 const CONTACT_EMAIL = "nathanielmadridgaminde@proton.me";
 const qs = (s, r = document) => r.querySelector(s);
@@ -19,6 +19,24 @@ const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const external = url => (/^https?:/.test(url) ? ' target="_blank" rel="noopener noreferrer"' : "");
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+const LOGOS = {
+  "HTML": "html5", "CSS": "css", "JavaScript": "javascript", "TypeScript": "typescript", "Vite": "vite",
+  "Cloudflare Workers": "cloudflareworkers", "Durable Objects": "cloudflare", "WebRTC": "webrtc",
+  "WebSockets": "sockets", "SMTP": "mail", "Go": "go", "AES-256-GCM": "lock", "scrypt": "key",
+  "TOTP": "otp", "NSIS": "nsis", "Luau": "luau", "Roblox Studio": "robloxstudio", "ProfileStore": "profile",
+  "DataStore": "db", "PathfindingService": "route", "UI state": "layout", "Git": "git", "GitHub": "github",
+  "GitHub Pages": "github", "Claude Code": "claude",
+};
+const logo = name => (LOGOS[name] ? `<svg class="logo" aria-hidden="true"><use href="#l-${LOGOS[name]}"></use></svg>` : "");
+
+function decorateLogos() {
+  qsa("[data-logos] li, [data-logos] dd > span").forEach(el => {
+    if (el.querySelector(".logo")) return;
+    const name = el.textContent.trim();
+    if (LOGOS[name]) el.insertAdjacentHTML("afterbegin", logo(name));
+  });
+}
+
 const firstSentence = text => (String(text).match(/^.*?[.!?](?=\s|$)/) ?? [text])[0];
 
 const CATEGORY = {
@@ -142,7 +160,7 @@ function renderServices() {
       <div>
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.text)}</p>
-        <ul class="tags">${s.tech.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+        <ul class="tags">${s.tech.map(t => `<li>${logo(t)}${esc(t)}</li>`).join("")}</ul>
       </div>
       <div class="svc-work">${s.work.map(byTitle).filter(Boolean).map(item => `
         <button type="button" data-open="${esc(item.title)}"><img src="${esc(item.image)}" alt="" width="52" height="34" loading="lazy">${esc(item.title)}</button>`).join("")}
@@ -470,6 +488,7 @@ function setupCopyEmail() {
   });
 }
 
+decorateLogos();
 setupShowcase();
 renderServices();
 renderWork();

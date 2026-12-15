@@ -133,6 +133,8 @@ h1 em, h2 em { font-style: normal; color: var(--green); }
   border: 1px solid var(--line); border-radius: var(--radius); background: #fff;
   font-size: 13px; font-weight: 500; color: var(--ink); text-decoration: none;
 }
+.logo { width: 16px; height: 16px; flex: none; }
+.tags li { gap: 7px; }
 .tags-links li { border: 0; padding: 0; min-height: 0; background: none; }
 .tags-links a:hover { border-color: var(--green); color: var(--green); }
 
@@ -266,8 +268,9 @@ h1 em, h2 em { font-style: normal; color: var(--green); }
 .tools > div:last-child { border-bottom: 1px solid var(--line); }
 .tools dt { font-size: 14px; font-weight: 600; color: var(--ink); padding-top: 10px; }
 .tools dd { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
-.tools dd span { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; font-weight: 500; color: var(--ink); background: #fff; transition: border-color .2s var(--ease); }
+.tools dd span { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; font-weight: 500; color: var(--ink); background: #fff; transition: border-color .2s var(--ease); }
 .tools dd span:hover { border-color: var(--green); }
+.tools .logo { width: 18px; height: 18px; }
 
 /* reviews */
 .reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
