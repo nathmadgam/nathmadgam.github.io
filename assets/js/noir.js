@@ -1,0 +1,29 @@
+document.querySelectorAll('.tile').forEach(t=>{const v=t.querySelector('video');if(!v)return;t.addEventListener('mouseenter',()=>v.play().catch(()=>{}));t.addEventListener('mouseleave',()=>{v.pause();v.currentTime=0})});
+
+
+(()=>{const figs=[...document.querySelectorAll('.show__stage figure')],tabs=[...document.querySelectorAll('.show__tabs button')];let i=0,t;
+const go=n=>{i=n;figs.forEach((f,k)=>f.classList.toggle('on',k===n));tabs.forEach((b,k)=>{b.classList.remove('on');void b.offsetWidth;b.classList.toggle('on',k===n)});clearTimeout(t);t=setTimeout(()=>go((i+1)%figs.length),6000)};
+tabs.forEach((b,k)=>b.onclick=()=>go(k));go(0)})();
+
+
+if(matchMedia('(hover:none)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('.tile,.show__stage,figure').forEach(el=>io.observe(el))}
+
+
+(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const h=document.querySelector('.hero h1');if(h&&!rm){let d=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;i.style.animationDelay=(d+=.07)+'s';w.append(i);f.append(w)});c.replaceWith(f)}else walk(c)})};walk(h)}
+if('IntersectionObserver' in window&&!rm){document.documentElement.classList.add('js');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.classList.contains('in')){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(count)}}),{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));const sweep=()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.95){el.classList.add('in');el.querySelectorAll('[data-n]').forEach(count)}});let st=0;addEventListener('scroll',()=>{if(st)return;st=setTimeout(()=>{st=0;sweep()},200)},{passive:true});setTimeout(sweep,1500)}
+function count(b){const n=+b.dataset.n,dec=+(b.dataset.d||0),suf=b.dataset.s||'',t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=(n*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+document.querySelectorAll('.proj').forEach(t=>{const v=t.querySelector('video');if(!v)return;t.addEventListener('mouseenter',()=>v.play().catch(()=>{}));t.addEventListener('mouseleave',()=>{v.pause();v.currentTime=0})});
+})();
+
+
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const l=b.querySelector('.mail__label');try{await navigator.clipboard.writeText('nathanielmadridgaminde@proton.me');l.textContent='Email address copied'}catch(e){l.textContent='Select and copy the address below'}setTimeout(()=>l.textContent='Copy my email address',2500)});
+
+
+document.querySelectorAll('.proj').forEach(p=>{const b=p.querySelector('.open');if(!b)return;b.onclick=()=>{const o=p.classList.toggle('is-open');b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Close project ':'Open project ';const v=p.querySelector('video');if(v){o?v.play().catch(()=>{}):v.pause()}}});
+
+
+(()=>{const pg=[...document.querySelectorAll('.rv__page')],ds=[...document.querySelectorAll('.rv__dots button')];let i=0,t;const go=n=>{i=n;pg.forEach((p,k)=>p.classList.toggle('on',k===n));ds.forEach((d,k)=>d.classList.toggle('on',k===n));clearTimeout(t);t=setTimeout(()=>go((i+1)%pg.length),7000)};ds.forEach((d,k)=>d.onclick=()=>go(k));const st=document.querySelector('.rv');st.addEventListener('mouseenter',()=>clearTimeout(t));st.addEventListener('mouseleave',()=>go(i));go(0)})();
+
+
+(()=>{const f=document.querySelector('.cform');if(!f)return;const note=f.querySelector('.cform__note');f.addEventListener('submit',e=>{e.preventDefault();let ok=true;f.querySelectorAll('[required]').forEach(el=>{const bad=!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value));el.setAttribute('aria-invalid',bad);if(bad&&ok){el.focus();ok=false}});if(!ok){note.textContent='Please fill in your name, a valid email and a short message.';return}note.textContent='Preview only: in the real site this sends straight to Nathaniel.';f.reset()})})();
