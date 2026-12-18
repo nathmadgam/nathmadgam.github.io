@@ -24,7 +24,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies.
 3. **Selected work.** Ten projects as large alternating rows. Open project expands the row in place
    with the role, what was built and live links.
 4. **Services**, a **tools** grid, **certifications**, three rotating **reviews**, the
-   **timeline** with companies and BetterGov portals, the **FAQ**, and a contact block that sends
+   **timeline** with companies and the Better Paombong portal, the **FAQ**, and a contact block that sends
    new projects to DATAL Projects.
 5. **CV** on its own page (`cv.html`), with a Save as PDF button that prints a clean light version.
 

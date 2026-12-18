@@ -27,3 +27,13 @@ document.querySelectorAll('.proj').forEach(p=>{const b=p.querySelector('.open');
 
 
 (()=>{const f=document.querySelector('.cform');if(!f)return;const note=f.querySelector('.cform__note');f.addEventListener('submit',e=>{e.preventDefault();let ok=true;f.querySelectorAll('[required]').forEach(el=>{const bad=!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value));el.setAttribute('aria-invalid',bad);if(bad&&ok){el.focus();ok=false}});if(!ok){note.textContent='Please fill in your name, a valid email and a short message.';return}note.textContent='Preview only: in the real site this sends straight to Nathaniel.';f.reset()})})();
+
+(()=>{const rail=document.getElementById('rail'),tg=document.querySelector('.rail__toggle');if(!rail)return;
+const links=[...rail.querySelectorAll('a[data-sec]')],secs=links.map(a=>document.getElementById(a.dataset.sec)).filter(Boolean);
+const mark=()=>{const y=innerHeight*.4;let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<=y)cur=s.id});links.forEach(a=>{const on=a.dataset.sec===cur;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
+let t=0;addEventListener('scroll',()=>{if(t)return;t=setTimeout(()=>{t=0;mark()},100)},{passive:true});mark();
+const close=()=>{rail.classList.remove('open');tg.setAttribute('aria-expanded','false')};
+tg.addEventListener('click',()=>{const o=rail.classList.toggle('open');tg.setAttribute('aria-expanded',o);if(o)rail.querySelector('a[data-sec]').focus()});
+rail.addEventListener('click',e=>{if(e.target.closest('a'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.contains('open')){close();tg.focus()}});
+document.addEventListener('click',e=>{if(!rail.contains(e.target)&&e.target!==tg)close()})})();
