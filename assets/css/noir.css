@@ -405,3 +405,20 @@ a.vol:hover{background:#1e1e1e}
 @media (prefers-reduced-motion:reduce){.t3d,.rv__page,.proj .tile img{transition:none;transform:none}.brand img{transition:none}}
 main{overflow-x:clip}
 @media (max-width:1099px){.hero{padding-top:112px}}
+
+/* Scroll-driven field and motion (assets/js/field.js) */
+.field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s ease .3s}
+.field.on{opacity:1}
+.field-on .light{background:transparent}
+.t3d.tile{transform:perspective(1100px) translateZ(var(--sz,0px)) rotateX(calc(var(--rx,0deg) + var(--sx,0deg))) rotateY(calc(var(--ry,0deg) + var(--sy,0deg)));transition:transform .28s ease-out}
+.brand::before{content:"";position:absolute;left:-5px;top:-5px;width:54px;height:54px;border-radius:50%;background:conic-gradient(#eeeeeb var(--pg,0%),rgba(238,238,235,.14) 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px))}
+@media (forced-colors:none){.field-on .proj__t h3{padding-bottom:.14em;margin-bottom:.16em;background:linear-gradient(90deg,#eeeeeb var(--fill,100%),#4c4c49 calc(var(--fill,100%) + 12%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
+.drift>*{translate:0 calc(var(--dr,0px)*(var(--i,0) + 1))}
+.mag{transition:transform .2s,translate .35s var(--ez),background .25s,color .25s}
+.field-on .tl li::before{transition:background .4s,box-shadow .4s}
+.field-on .tl li.past::before{background:#eeeeeb}
+.field-on .tl li::after{background:linear-gradient(#eeeeeb,#eeeeeb) top/100% var(--f,0%) no-repeat,#2a2a28}
+.contact__lede .w{transition:opacity .25s linear}
+.field-on .svc>div,.field-on .cert,.field-on .logos li,.field-on .co,.field-on .vol,.field-on .rv figure,.field-on .links a{background:rgba(20,20,20,.8);box-shadow:inset 0 0 0 1px rgba(238,238,235,.07)}
+.field-on .svc>div:hover,.field-on a.cert:hover,.field-on .links a:hover{background:var(--w)}
+.field-on .logos li:hover,.field-on a.vol:hover{background:#1e1e1e}
