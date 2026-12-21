@@ -1,18 +1,18 @@
 # Nathaniel Madrid, software developer
 
-The source for <https://nathmadgam.github.io/>, the portfolio of Nathaniel Madrid:
+The source for <https://nathanielmadrid.com/>, the portfolio of Nathaniel Madrid:
 software developer with nine years of programming, Chief Technology Officer of DATAL Projects and
 lead developer of Burgeran! for Cly Games. The work runs from Roblox game systems in
 Luau to company websites, real-time web apps on Cloudflare and desktop security tools.
 
 Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies.
 
-- **[Open the site](https://nathmadgam.github.io/)**
-- [Read the CV](https://nathmadgam.github.io/cv.html)
+- **[Open the site](https://nathanielmadrid.com/)**
+- [Read the CV](https://nathanielmadrid.com/cv.html)
 - [Start a project through DATAL Projects](https://datalprojects.com/contact)
 
 <p align="center">
-  <a href="https://nathmadgam.github.io/"><img src="./assets/readme/site-preview.webp" width="100%" alt="The first screen of the site: a black page with the headline I build the software your business runs on, a small round portrait inside the headline, and a project viewer on the right."></a>
+  <a href="https://nathanielmadrid.com/"><img src="./assets/readme/site-preview.webp" width="100%" alt="The first screen of the site: a black page with the headline I build the software your business runs on, a small round portrait inside the headline, and a project viewer on the right."></a>
 </p>
 
 ## What the page shows
