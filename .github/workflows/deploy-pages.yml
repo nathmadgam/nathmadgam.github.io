@@ -32,7 +32,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir -p _site
-          cp index.html cv.html 404.html robots.txt sitemap.xml site.webmanifest .nojekyll _site/
+          cp index.html cv.html 404.html robots.txt sitemap.xml site.webmanifest .nojekyll CNAME _site/
           cp -r assets images videos downloads _site/
 
       - name: Upload static website
