@@ -8,15 +8,16 @@
     <image:image><image:loc>https://nathanielmadrid.com/images/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://nathanielmadrid.com/images/nathaniel-madrid.jpg</image:loc></image:image>
     <image:image><image:loc>https://nathanielmadrid.com/assets/cached-media/burgeran.webp</image:loc></image:image>
-    <image:image><image:loc>https://nathanielmadrid.com/assets/work/hotel-remote-reception.webp</image:loc></image:image>
-    <image:image><image:loc>https://nathanielmadrid.com/assets/work/dplocker.webp</image:loc></image:image>
+    <image:image><image:loc>https://nathanielmadrid.com/assets/work/hotel-remote-reception-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://nathanielmadrid.com/assets/work/dplocker-cover.webp</image:loc></image:image>
     <image:image><image:loc>https://nathanielmadrid.com/assets/work/eco-green-cover.webp</image:loc></image:image>
     <image:image><image:loc>https://nathanielmadrid.com/assets/work/faber-fortis-cover.webp</image:loc></image:image>
     <image:image><image:loc>https://nathanielmadrid.com/assets/work/better-paombong-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://nathanielmadrid.com/assets/work/tenasa-games-cover.webp</image:loc></image:image>
     <image:image><image:loc>https://nathanielmadrid.com/assets/work/grow-and-ride-a-pet-winter.webp</image:loc></image:image>
     <image:image><image:loc>https://nathanielmadrid.com/assets/work/tumbang-preso.webp</image:loc></image:image>
-    <image:image><image:loc>https://nathanielmadrid.com/assets/posters/map-voting-system.webp</image:loc></image:image>
-    <image:image><image:loc>https://nathanielmadrid.com/assets/posters/pathfinding.webp</image:loc></image:image>
+    <image:image><image:loc>https://nathanielmadrid.com/assets/work/map-voting-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://nathanielmadrid.com/assets/work/enemy-nextbot-cover.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://nathanielmadrid.com/cv.html</loc>
