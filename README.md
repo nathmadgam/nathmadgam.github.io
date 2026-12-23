@@ -21,7 +21,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies.
    View my CV, and a project viewer that rotates through Burgeran!, Hotel Remote Reception,
    DPLocker and Eco-Green.
 2. **Worked with** and four counters.
-3. **Selected work.** Ten projects as large alternating rows. Open project expands the row in place
+3. **Selected work.** Ten projects as large alternating rows, eight smaller picture cards and twelve text cards for work without pictures. Open project expands a row in place
    with the role, what was built and live links.
 4. **Services**, a **tools** grid, **certifications**, three rotating **reviews**, the
    **timeline** with companies and the Better Paombong portal, the **FAQ**, and a contact block that sends
