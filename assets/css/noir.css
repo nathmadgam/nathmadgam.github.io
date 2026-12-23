@@ -253,6 +253,7 @@ body>section.stats::before,body>section.stats::after{display:none}
 .proj.is-open .more__in{padding:34px 0 6px;background:linear-gradient(90deg,transparent,rgba(238,238,235,.3),transparent) top/100% 1px no-repeat}
 .more .meta{color:#8c8c87;font-size:14px}
 .more p{color:#bdbdb8;margin-top:6px}
+.more .tags{margin:12px 0 0;align-items:flex-start;align-content:flex-start}
 .pts{list-style:none;display:grid;gap:10px}
 .pts li{color:#cfcfca;padding-left:18px;position:relative}
 .pts li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:#5a5a56}
